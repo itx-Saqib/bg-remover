@@ -14,7 +14,213 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      credit_packs: {
+        Row: {
+          created_at: string
+          credits: number
+          currency: string
+          id: string
+          is_active: boolean
+          name: string
+          price_paise: number
+          sort_order: number
+        }
+        Insert: {
+          created_at?: string
+          credits: number
+          currency?: string
+          id?: string
+          is_active?: boolean
+          name: string
+          price_paise: number
+          sort_order?: number
+        }
+        Update: {
+          created_at?: string
+          credits?: number
+          currency?: string
+          id?: string
+          is_active?: boolean
+          name?: string
+          price_paise?: number
+          sort_order?: number
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          created_at: string
+          credits_remaining: number
+          daily_count: number
+          daily_reset_at: string
+          full_name: string | null
+          id: string
+          plan: Database["public"]["Enums"]["app_plan"]
+          updated_at: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          created_at?: string
+          credits_remaining?: number
+          daily_count?: number
+          daily_reset_at?: string
+          full_name?: string | null
+          id: string
+          plan?: Database["public"]["Enums"]["app_plan"]
+          updated_at?: string
+        }
+        Update: {
+          avatar_url?: string | null
+          created_at?: string
+          credits_remaining?: number
+          daily_count?: number
+          daily_reset_at?: string
+          full_name?: string | null
+          id?: string
+          plan?: Database["public"]["Enums"]["app_plan"]
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      subscriptions: {
+        Row: {
+          created_at: string
+          current_period_end: string | null
+          id: string
+          plan: Database["public"]["Enums"]["app_plan"]
+          razorpay_subscription_id: string | null
+          status: Database["public"]["Enums"]["subscription_status"]
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          current_period_end?: string | null
+          id?: string
+          plan: Database["public"]["Enums"]["app_plan"]
+          razorpay_subscription_id?: string | null
+          status: Database["public"]["Enums"]["subscription_status"]
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          current_period_end?: string | null
+          id?: string
+          plan?: Database["public"]["Enums"]["app_plan"]
+          razorpay_subscription_id?: string | null
+          status?: Database["public"]["Enums"]["subscription_status"]
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      transactions: {
+        Row: {
+          amount_paise: number
+          created_at: string
+          credits_added: number
+          currency: string
+          description: string | null
+          id: string
+          razorpay_order_id: string | null
+          razorpay_payment_id: string | null
+          status: Database["public"]["Enums"]["transaction_status"]
+          user_id: string
+        }
+        Insert: {
+          amount_paise: number
+          created_at?: string
+          credits_added?: number
+          currency?: string
+          description?: string | null
+          id?: string
+          razorpay_order_id?: string | null
+          razorpay_payment_id?: string | null
+          status?: Database["public"]["Enums"]["transaction_status"]
+          user_id: string
+        }
+        Update: {
+          amount_paise?: number
+          created_at?: string
+          credits_added?: number
+          currency?: string
+          description?: string | null
+          id?: string
+          razorpay_order_id?: string | null
+          razorpay_payment_id?: string | null
+          status?: Database["public"]["Enums"]["transaction_status"]
+          user_id?: string
+        }
+        Relationships: []
+      }
+      uploads: {
+        Row: {
+          bytes: number | null
+          created_at: string
+          error_message: string | null
+          expires_at: string
+          height: number | null
+          id: string
+          original_url: string
+          result_url: string | null
+          status: Database["public"]["Enums"]["upload_status"]
+          user_id: string
+          width: number | null
+        }
+        Insert: {
+          bytes?: number | null
+          created_at?: string
+          error_message?: string | null
+          expires_at?: string
+          height?: number | null
+          id?: string
+          original_url: string
+          result_url?: string | null
+          status?: Database["public"]["Enums"]["upload_status"]
+          user_id: string
+          width?: number | null
+        }
+        Update: {
+          bytes?: number | null
+          created_at?: string
+          error_message?: string | null
+          expires_at?: string
+          height?: number | null
+          id?: string
+          original_url?: string
+          result_url?: string | null
+          status?: Database["public"]["Enums"]["upload_status"]
+          user_id?: string
+          width?: number | null
+        }
+        Relationships: []
+      }
+      webhook_events: {
+        Row: {
+          event_id: string
+          id: string
+          payload: Json
+          processed_at: string
+          source: string
+        }
+        Insert: {
+          event_id: string
+          id?: string
+          payload: Json
+          processed_at?: string
+          source: string
+        }
+        Update: {
+          event_id?: string
+          id?: string
+          payload?: Json
+          processed_at?: string
+          source?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -23,7 +229,10 @@ export type Database = {
       [_ in never]: never
     }
     Enums: {
-      [_ in never]: never
+      app_plan: "free" | "pro"
+      subscription_status: "active" | "cancelled" | "past_due" | "paused"
+      transaction_status: "created" | "paid" | "failed" | "refunded"
+      upload_status: "pending" | "processing" | "completed" | "failed"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +359,11 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_plan: ["free", "pro"],
+      subscription_status: ["active", "cancelled", "past_due", "paused"],
+      transaction_status: ["created", "paid", "failed", "refunded"],
+      upload_status: ["pending", "processing", "completed", "failed"],
+    },
   },
 } as const
