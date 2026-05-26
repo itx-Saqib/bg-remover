@@ -49,3 +49,8 @@ pnpm-debug.log*
 # Temp uploads
 backend/src/uploads/*
 !backend/src/uploads/.gitkeep
+
+# Project documentation
+BACKEND_COMPLETE_SUMMARY.md
+CHANGE_LOG.md
+TESTING_AND_DEPLOYMENT.md
